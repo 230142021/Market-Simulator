@@ -1,0 +1,40 @@
+[gd_scene load_steps=7 format=3 uid="uid://4ujuqo0mv8m7"]
+
+[ext_resource type="Script" path="res://Main.gd" id="1_geurq"]
+
+[sub_resource type="BoxMesh" id="BoxMesh_0of6y"]
+size = Vector3(0.1, 0.1, 0.1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_mmlut"]
+size = Vector3(0.1, 0.1, 0.1)
+
+[sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_x5ksh"]
+
+[sub_resource type="Sky" id="Sky_w0v8x"]
+sky_material = SubResource("ProceduralSkyMaterial_x5ksh")
+
+[sub_resource type="Environment" id="Environment_r6y2s"]
+background_mode = 2
+sky = SubResource("Sky_w0v8x")
+
+[node name="Main" type="Node3D"]
+script = ExtResource("1_geurq")
+
+[node name="XROrigin3D" type="XROrigin3D" parent="."]
+
+[node name="XRCamera3D" type="XRCamera3D" parent="XROrigin3D"]
+
+[node name="XRControllerLeft" type="XRController3D" parent="XROrigin3D"]
+tracker = &"left_hand"
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="XROrigin3D/XRControllerLeft"]
+mesh = SubResource("BoxMesh_0of6y")
+
+[node name="XRControllerRight" type="XRController3D" parent="XROrigin3D"]
+tracker = &"right_hand"
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="XROrigin3D/XRControllerRight"]
+mesh = SubResource("BoxMesh_mmlut")
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+environment = SubResource("Environment_r6y2s")
